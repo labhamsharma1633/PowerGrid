@@ -1,4 +1,4 @@
-export const detectFaults=(telemetryData)=>{
+export const detectFault=(telemetryData)=>{
     let lastOnPole=null;
     for(const telemetry of telemetryData){
         if(telemetry.status==="ON"){

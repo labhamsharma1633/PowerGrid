@@ -7,8 +7,8 @@ const startServer=async()=>{
     try{
         await connectDB();
         const server=http.createServer(app);
-        server.listen(prompt,()=>{
-            console.log(`Server is running on port ${PORT}`);
+        server.listen(process.env.PORT,()=>{
+            console.log(`Server is running on port ${process.env.PORT}`);
         })
 
     }

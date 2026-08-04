@@ -1,7 +1,7 @@
 import {createTelemetry,findLatestByPole,getLatestTelemetryForAllPoles} from "../repositories/telemetry.repository.js";
 import { localizeFault } from "../localization/index.js";
 import { getAllPoles } from "../repositories/pole.repository.js";
-
+import { handleIncidentCreation } from "./incident.service.js";
 export const processTelemetry=async(telemetryData)=>{
     try{
 
@@ -19,14 +19,20 @@ export const processTelemetry=async(telemetryData)=>{
             }
         }
         const savedTelemetry=await createTelemetry(telemetryData);
-        const poles=await getAllPoles();
-        const telemetryList=await getLatestTelemetryForAllPoles();
+        const [poles, telemetryList] = await Promise.all([
+    getAllPoles(),
+    getLatestTelemetryForAllPoles(),
+]);
         
         const localizationResult=localizeFault(poles,telemetryList);
+        const incident = await handleIncidentCreation(
+    localizationResult
+);
         return{
             success:true,
             telemetry:savedTelemetry,
-            localization:localizationResult
+            localization:localizationResult,
+            incident,
         }
     }
     catch(error){
