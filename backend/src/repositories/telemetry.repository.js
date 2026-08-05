@@ -83,3 +83,8 @@ export const getLatestTelemetryForAllPoles = async () => {
     },
   ]);
 };
+export const getAllTelemetry = async () => {
+  return await Telemetry.find()
+    .sort({ timestamp: -1 })
+    .lean();
+};

@@ -1,5 +1,5 @@
 import express from "express";
-import { receiveTelemetry } from "../controllers/telemetry.controller.js";
+import { receiveTelemetry,getTelemetry } from "../controllers/telemetry.controller.js";
 
 const router = express.Router();
 
@@ -8,5 +8,6 @@ const router = express.Router();
  * POST /api/telemetry
  */
 router.post("/", receiveTelemetry);
+router.get("/", getTelemetry);
 
 export default router;

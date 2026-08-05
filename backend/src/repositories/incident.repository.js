@@ -19,6 +19,8 @@ export const getIncidentById = async (incidentId) => {
  */
 export const getAllIncidents = async () => {
   return await Incident.find()
+    .populate("faultStartPole", "name")
+    .populate("faultEndPole", "name")
     .sort({ createdAt: -1 })
     .lean();
 };
