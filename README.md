@@ -1,127 +1,264 @@
-# 🚀 Backend Progress
+# ⚡ PowerGrid Fault Localization System
 
-## ✅ Project Setup
-- [x] Express.js server setup
-- [x] MongoDB Atlas integration
-- [x] Environment configuration (.env)
-- [x] Helmet security middleware
-- [x] HTTP server initialization
+A full-stack application for monitoring power distribution networks, processing telemetry data from utility poles, detecting electrical faults, and visualizing incidents through a real-time dashboard.
 
 ---
 
-## ✅ Database Models
-- [x] Transformer Model
-- [x] Pole Model
-- [x] Telemetry Model
-- [x] Incident Model
+## Features
+
+### Backend
+- RESTful APIs using Express.js
+- MongoDB Atlas integration with Mongoose
+- Repository-Service-Controller architecture
+- Telemetry packet processing
+- Duplicate packet detection
+- Out-of-order packet detection
+- Fault localization engine
+- Incident creation workflow
+- Database seed script
+- Fault simulation utility
+
+### Frontend
+- React + Vite dashboard
+- Summary cards
+- Telemetry monitoring table
+- Incident monitoring table
+- Pole network visualization
+- Telemetry submission form
+- Axios API integration
 
 ---
 
-## ✅ Repository Layer
-- [x] Telemetry Repository
-- [x] Pole Repository
-- [x] Incident Repository
+## Tech Stack
+
+### Frontend
+- React
+- Vite
+- Axios
+- React Router
+- Tailwind CSS
+- React Icons
+
+### Backend
+- Node.js
+- Express.js
+- MongoDB Atlas
+- Mongoose
+- Helmet
+- CORS
 
 ---
 
-## ✅ Business Logic
-- [x] Telemetry packet processing
-- [x] Duplicate packet detection
-- [x] Out-of-order packet detection
-- [x] Fault localization engine
-- [x] Confidence calculation
-- [x] Automatic incident creation workflow
+# Project Structure
+
+```
+PowerGrid/
+│
+├── backend/
+│   ├── src/
+│   │   ├── config/
+│   │   ├── controllers/
+│   │   ├── localization/
+│   │   ├── models/
+│   │   ├── repositories/
+│   │   ├── routes/
+│   │   ├── seed/
+│   │   ├── services/
+│   │   ├── simulator/
+│   │   └── server.js
+│
+├── frontend/
+│   ├── src/
+│   │   ├── api/
+│   │   ├── components/
+│   │   ├── hooks/
+│   │   ├── pages/
+│   │   ├── services/
+│   │   └── App.jsx
+│
+└── README.md
+```
 
 ---
 
-## ✅ REST API
-### Implemented Endpoints
+# System Architecture
 
-| Method | Endpoint | Status |
-|---------|----------|--------|
-| POST | `/api/telemetry` | ✅ Working |
+```
+Telemetry Device
+        │
+        ▼
+Express API
+        │
+        ▼
+Telemetry Service
+        │
+        ▼
+Fault Localization Engine
+        │
+        ▼
+Incident Service
+        │
+        ▼
+MongoDB Atlas
+        │
+        ▼
+React Dashboard
+```
 
 ---
 
-# 🧪 API Testing
+# API Endpoints
 
-## Endpoint
+## Telemetry
 
-```http
+### POST
+
+```
 POST /api/telemetry
 ```
 
-### Status
+Receive telemetry packets.
 
-✅ Successfully Tested
+### GET
+
+```
+GET /api/telemetry
+```
+
+Retrieve telemetry history.
 
 ---
 
-### Sample Request
+## Poles
+
+```
+GET /api/poles
+```
+
+Retrieve all poles.
+
+---
+
+## Transformers
+
+```
+GET /api/transformers
+```
+
+Retrieve all transformers.
+
+---
+
+## Incidents
+
+```
+GET /api/incidents
+```
+
+Retrieve all incidents.
+
+---
+
+# Sample Telemetry Request
 
 ```json
 {
-  "poleId": "68907d5c1234567890abcdef",
+  "poleId": "6a720bc9dac54f9922445061",
   "status": "ON",
-  "sequenceNumber": 1,
-  "timestamp": "2026-08-04T11:00:00.000Z"
-}
-```
-
-### Sample Response
-
-```json
-{
-  "success": true,
-  "message": "Telemetry processed successfully.",
-  "data": {
-    "success": true,
-    "telemetry": {
-      "...": "Telemetry document saved successfully"
-    },
-    "localization": {
-      "graph": {},
-      "confidence": 0
-    },
-    "incident": null
-  }
+  "sequenceNumber": 999999999,
+  "timestamp": "2026-08-05T10:00:00Z"
 }
 ```
 
 ---
 
-## ✅ Verified
+# Running the Project
 
-- [x] Express server starts successfully
-- [x] MongoDB Atlas connection established
-- [x] Telemetry API accepts requests
-- [x] Telemetry stored successfully in MongoDB
-- [x] Localization workflow executes
-- [x] Incident workflow integrated
-- [x] Repository-Service-Controller architecture working
+## Backend
 
-> **Note:** Fault localization currently returns an empty graph because the database has not been seeded with Transformer and Pole topology data yet.
+```bash
+cd backend
+npm install
+npm run dev
+```
 
 ---
 
-# 📌 Current Backend Progress
+## Seed Database
 
-```text
-████████████████░░░░ 80%
-
-✔ Express Server
-✔ MongoDB
-✔ Models
-✔ Repository Layer
-✔ Services
-✔ Controllers
-✔ Routes
-✔ Telemetry API
-✔ Localization Engine
-
-Next:
-→ Seed Transformer & Pole Data
-→ End-to-End Fault Localization
-→ Socket.IO Integration
-→ Frontend Dashboard
+```bash
+npm run seed
 ```
+
+---
+
+## Run Fault Simulator
+
+```bash
+npm run simulate
+```
+
+---
+
+## Frontend
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+---
+
+# Implemented Functionality
+
+- Express server setup
+- MongoDB Atlas connection
+- Repository pattern
+- Service layer
+- Controller layer
+- Telemetry ingestion
+- Duplicate packet validation
+- Out-of-order packet validation
+- Fault localization
+- Incident generation
+- Dashboard integration
+- Seed data generation
+- Fault simulator
+
+---
+
+# Testing
+
+Successfully tested:
+
+- MongoDB connection
+- Telemetry API
+- Pole API
+- Transformer API
+- Incident API
+- Dashboard integration
+- Data persistence
+- Fault simulation
+
+---
+
+# Future Improvements
+
+- Live telemetry updates using WebSockets
+- Interactive pole network visualization
+- User authentication
+- Historical analytics dashboard
+- Deployment using Docker
+
+---
+
+# Author
+
+**Labham Sharma**
+
+B.Tech Computer Science Engineering
+
+Lovely Professional University
+
+GitHub: https://github.com/labhamsharma1633
